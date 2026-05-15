@@ -38,6 +38,6 @@ export function formatCurrency(
       maximumFractionDigits,
     }).format(amount);
   } catch {
-    return `$${(Number.isFinite(amount) ? amount : 0).toLocaleString()}`;
+    return `${(Number.isFinite(amount) ? amount : 0).toLocaleString()}c`;
   }
 }

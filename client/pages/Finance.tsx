@@ -1107,7 +1107,7 @@ export default function Finance() {
 
     toast({
       title: "Transaction added",
-      description: `${transaction.type === "income" ? "Income" : "Expense"} of $${transaction.amount} has been recorded.`,
+      description: `${transaction.type === "income" ? "Income" : "Expense"} of ${transaction.amount}c has been recorded.`,
     });
   };
 
@@ -1366,7 +1366,7 @@ export default function Finance() {
   };
 
   const buildFinanceReportHTML = (data: any) => {
-    const money = (n: number) => `$${Number(n || 0).toLocaleString()}`;
+    const money = (n: number) => `${Number(n || 0).toLocaleString()}c`;
     const sanitize = (s: string) => {
       if (!s) return s;
       return String(s).replace(/[A-Z0-9_-]{8,}/g, "•••��••");
@@ -1711,23 +1711,23 @@ ${t("finance.generated_at", { defaultValue: "Generated" })}: ${new Date(data.gen
 
 ${t("finance.executive_summary", { defaultValue: "EXECUTIVE SUMMARY" })}
 =================
-${t("finance.total_income")}: $${data.summary.totalIncome.toLocaleString()}
-${t("finance.total_expenses")}: $${data.summary.totalExpenses.toLocaleString()}
-${t("finance.net_profit")}: $${data.summary.netProfit.toLocaleString()}
+${t("finance.total_income")}: ${data.summary.totalIncome.toLocaleString()}c
+${t("finance.total_expenses")}: ${data.summary.totalExpenses.toLocaleString()}c
+${t("finance.net_profit")}: ${data.summary.netProfit.toLocaleString()}c
 ${t("finance.profit_margin")}: ${data.summary.profitMargin.toFixed(1)}%
 ${t("finance.pending_transactions")}: ${data.summary.pendingTransactions}
 
 ${t("finance.cash_flow_trend")}
 ==================
-${data.cashFlowData.map((item: any) => `${item.month}: ${t("finance.income")} $${item.income.toLocaleString()}, ${t("finance.expenses")} $${item.expenses.toLocaleString()}, ${t("finance.profit")} $${item.profit.toLocaleString()}`).join("\n")}
+${data.cashFlowData.map((item: any) => `${item.month}: ${t("finance.income")} ${item.income.toLocaleString()}c, ${t("finance.expenses")} ${item.expenses.toLocaleString()}c, ${t("finance.profit")} ${item.profit.toLocaleString()}c`).join("\n")}
 
 ${t("finance.expense_breakdown")}
 =================
-${data.expenseBreakdown.map((cat: any) => `${cat.name}: $${cat.value.toLocaleString()}`).join("\n")}
+${data.expenseBreakdown.map((cat: any) => `${cat.name}: ${cat.value.toLocaleString()}c`).join("\n")}
 
 ${t("finance.financial_goals")}
 ===============
-${data.goals.map((goal: any) => `${goal.title}: $${goal.currentAmount.toLocaleString()}/$${goal.targetAmount.toLocaleString()} (${((goal.currentAmount / goal.targetAmount) * 100).toFixed(1)}%) - ${goal.status}`).join("\n")}
+${data.goals.map((goal: any) => `${goal.title}: ${goal.currentAmount.toLocaleString()}c/${goal.targetAmount.toLocaleString()}c (${((goal.currentAmount / goal.targetAmount) * 100).toFixed(1)}%) - ${goal.status}`).join("\n")}
 
 ${t("finance.recent_transactions", { defaultValue: "RECENT TRANSACTIONS" })}
 ===================
@@ -1735,7 +1735,7 @@ ${data.transactions
   .slice(0, 20)
   .map(
     (t: any) =>
-      `${t.date} - ${t.type.toUpperCase()}: ${t.description} - $${t.amount.toLocaleString()}`,
+      `${t.date} - ${t.type.toUpperCase()}: ${t.description} - ${t.amount.toLocaleString()}c`,
   )
   .join("\n")}
     `;
@@ -1753,9 +1753,9 @@ ${data.transactions
     csv += `${t("finance.generated_at")},${new Date(data.generatedAt).toLocaleString(i18n.language || "en")}\n`;
     csv += "\n";
     csv += `${t("dashboard.metric")},${t("common.amount")}\n`;
-    csv += `${t("finance.total_income")},$${data.summary.totalIncome.toLocaleString()}\n`;
-    csv += `${t("finance.total_expenses")},$${data.summary.totalExpenses.toLocaleString()}\n`;
-    csv += `${t("finance.net_profit")},$${data.summary.netProfit.toLocaleString()}\n`;
+    csv += `${t("finance.total_income")},${data.summary.totalIncome.toLocaleString()}c\n`;
+    csv += `${t("finance.total_expenses")},${data.summary.totalExpenses.toLocaleString()}c\n`;
+    csv += `${t("finance.net_profit")},${data.summary.netProfit.toLocaleString()}c\n`;
     csv += `${t("finance.profit_margin")},${data.summary.profitMargin.toFixed(1)}%\n`;
     csv += `${t("finance.pending_transactions")},${data.summary.pendingTransactions}\n`;
     csv += "\n";
@@ -1764,7 +1764,7 @@ ${data.transactions
     csv += `${t("finance.cash_flow_trend")}\n`;
     csv += `${t("common.month", { defaultValue: "Month" })},${t("finance.income")},${t("finance.expenses")},${t("finance.profit")}\n`;
     data.cashFlowData.forEach((item: any) => {
-      csv += `${item.month},$${item.income.toLocaleString()},$${item.expenses.toLocaleString()},$${item.profit.toLocaleString()}\n`;
+      csv += `${item.month},${item.income.toLocaleString()}c,${item.expenses.toLocaleString()}c,${item.profit.toLocaleString()}c\n`;
     });
     csv += "\n";
 
@@ -1772,7 +1772,7 @@ ${data.transactions
     csv += `${t("finance.expense_breakdown")}\n`;
     csv += `${t("warehouse.category")},${t("common.amount")}\n`;
     data.expenseBreakdown.forEach((cat: any) => {
-      csv += `${cat.name},$${cat.value.toLocaleString()}\n`;
+      csv += `${cat.name},${cat.value.toLocaleString()}c\n`;
     });
     csv += "\n";
 
@@ -1781,7 +1781,7 @@ ${data.transactions
     csv += `${t("finance.goal_title")},${t("finance.target_amount")},${t("finance.current_amount")},${t("finance.progress")} %,${t("sales.due_date")},${t("warehouse.category")},${t("common.status")}\n`;
     data.goals.forEach((goal: any) => {
       const progress = (goal.currentAmount / goal.targetAmount) * 100;
-      csv += `"${goal.title}",$${goal.targetAmount.toLocaleString()},$${goal.currentAmount.toLocaleString()},${progress.toFixed(1)}%,${goal.deadline},${goal.category},${t(`status.${goal.status}`, { defaultValue: goal.status })}\n`;
+      csv += `"${goal.title}",${goal.targetAmount.toLocaleString()}c,${goal.currentAmount.toLocaleString()}c,${progress.toFixed(1)}%,${goal.deadline},${goal.category},${t(`status.${goal.status}`, { defaultValue: goal.status })}\n`;
     });
     csv += "\n";
 
@@ -1806,7 +1806,7 @@ ${data.transactions
       const dateLabel = new Date(transaction.date).toLocaleString(
         i18n.language || "en",
       );
-      csv += `${dateLabel},${typeLabel},${categoryLabel},"${formatDescription(transaction.description)}",$${transaction.amount.toLocaleString()},${paymentLabel},${statusLabel},${getPerformedByDisplay(transaction.performedBy) || ""},"${transaction.tags.join(", ")}"\n`;
+      csv += `${dateLabel},${typeLabel},${categoryLabel},"${formatDescription(transaction.description)}",${transaction.amount.toLocaleString()}c,${paymentLabel},${statusLabel},${getPerformedByDisplay(transaction.performedBy) || ""},"${transaction.tags.join(", ")}"\n`;
     });
 
     return csv;
