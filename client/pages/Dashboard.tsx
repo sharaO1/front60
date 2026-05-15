@@ -1047,14 +1047,14 @@ ${t("common.period", { defaultValue: "Period" })}: ${data.dateRange}
 
 ${t("finance.executive_summary")}
 ===============
-${t("dashboard.total_revenue")}: $${nf(data.summary.totalRevenue)}
+${t("dashboard.total_revenue")}: ${nf(data.summary.totalRevenue)}c
 ${t("dashboard.products")}: ${nf(data.summary.totalProducts)}
 ${t("dashboard.active_clients")}: ${nf(data.summary.activeClients)}
 ${t("dashboard.sales_today")}: ${nf(data.summary.salesToday)}
 
 ${t("dashboard.recent_activity")}
 =================
-${data.recentActivities.map((activity: any) => `${activity.time} - ${activity.description}${activity.amount ? ` ($${nf(activity.amount)})` : ""}`).join("\n")}
+${data.recentActivities.map((activity: any) => `${activity.time} - ${activity.description}${activity.amount ? ` (${nf(activity.amount)}c)` : ""}`).join("\n")}
     `;
   };
 
@@ -1074,7 +1074,7 @@ ${data.recentActivities.map((activity: any) => `${activity.time} - ${activity.de
     csv += "\n";
 
     csv += "Metric,Value,Growth\n";
-    csv += `Total Revenue,$${data.summary.totalRevenue.toLocaleString()},+${data.summary.growthMetrics.revenueGrowth}%\n`;
+    csv += `Total Revenue,${data.summary.totalRevenue.toLocaleString()}c,+${data.summary.growthMetrics.revenueGrowth}%\n`;
     csv += `Total Products,${data.summary.totalProducts.toLocaleString()},+${data.summary.growthMetrics.productGrowth}\n`;
     csv += `Active Clients,${data.summary.activeClients.toLocaleString()},+${data.summary.growthMetrics.clientGrowth}\n`;
     csv += `Sales Today,${data.summary.salesToday},+${data.summary.growthMetrics.salesGrowth}%\n`;
@@ -1084,7 +1084,7 @@ ${data.recentActivities.map((activity: any) => `${activity.time} - ${activity.de
     csv += "Monthly Sales Data\n";
     csv += "Month,Sales,Profit\n";
     data.salesData.forEach((item: any) => {
-      csv += `${item.name},$${item.sales.toLocaleString()},$${item.profit.toLocaleString()}\n`;
+      csv += `${item.name},${item.sales.toLocaleString()}c,${item.profit.toLocaleString()}c\n`;
     });
     csv += "\n";
 
@@ -1142,11 +1142,11 @@ ${data.recentActivities.map((activity: any) => `${activity.time} - ${activity.de
           <CardContent className="pt-0 relative z-10">
             <div className="text-3xl font-bold text-gray-900 mb-2 tracking-tight">
               {typeof totalRevenue === "number"
-                ? `$${totalRevenue.toLocaleString()}`
+                ? `${totalRevenue.toLocaleString()}c`
                 : derivedSales
-                  ? `$${derivedSales.totals.revenue.toLocaleString()}`
+                  ? `${derivedSales.totals.revenue.toLocaleString()}c`
                   : salesSummary
-                    ? `$${salesSummary.totals.revenue.toLocaleString()}`
+                    ? `${salesSummary.totals.revenue.toLocaleString()}c`
                     : "—"}
             </div>
             <div className="flex items-center gap-2">
@@ -1585,7 +1585,7 @@ ${data.recentActivities.map((activity: any) => `${activity.time} - ${activity.de
                   <div className="text-xl font-semibold">
                     {derivedSales?.totals.profit == null
                       ? "—"
-                      : `$${(derivedSales?.totals.profit || 0).toLocaleString()}`}
+                      : `${(derivedSales?.totals.profit || 0).toLocaleString()}c`}
                   </div>
                 </div>
               </div>
@@ -1632,7 +1632,7 @@ ${data.recentActivities.map((activity: any) => `${activity.time} - ${activity.de
                           <TableCell className="text-right">
                             {p.profit == null
                               ? "—"
-                              : `$${p.profit.toLocaleString()}`}
+                              : `${p.profit.toLocaleString()}c`}
                           </TableCell>
                           <TableCell className="text-right">
                             {margin == null ? "—" : `${margin.toFixed(1)}%`}
@@ -1703,7 +1703,7 @@ ${data.recentActivities.map((activity: any) => `${activity.time} - ${activity.de
                 const positive = (row.change || 0) >= 0;
                 const fmt = (n: number) =>
                   row.money
-                    ? `$${Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: row.decimals, maximumFractionDigits: row.decimals })}`
+                    ? `${Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: row.decimals, maximumFractionDigits: row.decimals })}c`
                     : Number(n || 0).toLocaleString();
                 return (
                   <TableRow key={idx}>

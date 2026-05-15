@@ -536,7 +536,7 @@ export default function Sales() {
   const buildInvoiceReport = (inv: Invoice) => {
     const sep = "========================================";
     const line = (s: string) => s;
-    const money = (n: number) => `$${n.toFixed(2)}`;
+    const money = (n: number) => `${n.toFixed(2)}c`;
     const fmtDate = (d: string) =>
       new Date(d).toLocaleString(i18n.language || "en");
 
